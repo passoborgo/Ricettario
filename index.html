@@ -26,7 +26,7 @@ main{padding:28px 0 70px}.stats{display:grid;grid-template-columns:repeat(4,1fr)
 .recipe-card:hover{transform:translateY(-4px);border-color:#8f684c;box-shadow:var(--shadow)}
 .cover{aspect-ratio:4/3;background:#303438;position:relative;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.recipe-card:hover .cover img{transform:scale(1.045)}
 .cover-placeholder{height:100%;display:grid;place-items:center;font:italic 22px Georgia,serif;color:#c5a58b;background:linear-gradient(135deg,#343b3c,#594535)}
-.card-badge{position:absolute;left:11px;top:11px;background:#15191bdc;border:1px solid #ffffff26;padding:5px 8px;border-radius:6px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.card-badge{position:absolute;left:9px;bottom:9px;top:auto;background:#15191bdc;border:1px solid #ffffff30;padding:3px 7px;border-radius:5px;font:15px/1 Georgia,serif;letter-spacing:0;color:var(--accent);font-variant-numeric:tabular-nums;min-width:28px;text-align:center;backdrop-filter:blur(4px)}
 .favorite{position:absolute;right:10px;top:9px;border:0;border-radius:50%;width:34px;height:34px;background:#15191bdc;color:#fff;font-size:19px}
 .favorite.active{color:#efad83}.card-body{padding:13px 14px 15px}.card-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}
 .card-title{font:21px/1.15 Georgia,serif;margin:8px 0 10px;min-height:48px}.card-foot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:10px}
@@ -49,7 +49,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 35px;color:#777e80;font-s
 @media(max-width:600px){.shell{padding:0 13px}header{padding:25px 0 19px}.topline{align-items:flex-start;flex-direction:column}.header-actions{justify-content:flex-start}.header-actions .btn{padding:8px 10px}.subtitle{font-size:19px}.header-note{margin-top:15px}.stats{gap:8px}.stat{padding:11px}.stat b{font-size:23px}.filters{grid-template-columns:1fr 1fr}.filters .search{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-body{padding:10px}.card-title{font-size:17px;min-height:40px}.card-meta{font-size:9px}.card-foot{font-size:10px}.overlay{padding:0}.detail{border-radius:0;border:0;min-height:100vh}.detail-hero{height:290px}.detail-inner{padding:20px 16px}.quickfacts{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.modal-form{margin:0;min-height:100vh;border-radius:0;padding:20px}.toolbar{align-items:flex-start;flex-direction:column}}
 @media(min-width:1500px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
-/* RCT261227.14 – editor strutturato e miniature leggere */
+/* RCT261227.15 – editor strutturato e miniature leggere */
 .method-picker{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .method-choice{display:inline-flex;align-items:center;gap:7px;background:#252a2f;border:1px solid var(--line);border-radius:8px;padding:8px 11px;color:var(--text);font-size:13px}
 .method-choice input{accent-color:var(--accent)}
@@ -104,7 +104,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 35px;color:#777e80;font-s
   </section>
   <section class="grid" id="recipeGrid"></section>
 </main>
-<footer><div class="shell">RCT261227.14 · Archivio locale · I dati restano nel browser, esporta periodicamente un backup JSON.</div></footer>
+<footer><div class="shell">RCT261227.16 · Archivio locale · I dati restano nel browser, esporta periodicamente un backup JSON.</div></footer>
 
 <div class="overlay" id="detailOverlay"><article class="detail" id="detailContent"></article></div>
 <div class="overlay" id="formOverlay"><section class="modal-form">
@@ -156,7 +156,7 @@ function render(){
  list.sort((a,b)=>sort==='old'?a.date.localeCompare(b.date):sort==='rating'?(b.rating||0)-(a.rating||0):sort==='az'?a.title.localeCompare(b.title):sort==='time'?totalTime(a)-totalTime(b):b.date.localeCompare(a.date)||b.id-a.id);
  document.querySelector('#resultCount').textContent=`· ${list.length} risultati`;
  document.querySelector('#recipeGrid').innerHTML=list.length?list.map(r=>`<article class="recipe-card" onclick="openDetail(${r.id})">
- <div class="cover">${r.cover?`<img src="${esc(r.cover)}" alt="${esc(r.title)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}<div class="cover-placeholder" style="${r.cover?'display:none':''}">In cucina</div><span class="card-badge">${recipeNumber(r)} · ${esc(r.category||'Altro')}</span><button class="favorite ${r.favorite?'active':''}" aria-label="Preferito" onclick="event.stopPropagation();toggleFav(${r.id})">${r.favorite?'★':'☆'}</button></div>
+ <div class="cover">${r.cover?`<img src="${esc(r.cover)}" alt="${esc(r.title)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}<div class="cover-placeholder" style="${r.cover?'display:none':''}">In cucina</div><span class="card-badge" aria-label="Numero ricetta">${String(r.id).padStart(3,'0')}</span><button class="favorite ${r.favorite?'active':''}" aria-label="Preferito" onclick="event.stopPropagation();toggleFav(${r.id})">${r.favorite?'★':'☆'}</button></div>
  <div class="card-body"><div class="card-meta"><span>${dateFmt(r.date)}</span><span>${esc(methodText(r))}</span></div><div class="card-title">${esc(r.title)}</div><div class="card-foot"><span>${totalTime(r)} min · ${r.servings||2} porz.</span>${stars(+r.rating||0)}</div></div></article>`).join(''):'<div class="empty">Nessuna ricetta trovata.<br>Prova a modificare i filtri oppure aggiungi una nuova ricetta.</div>';
  document.querySelector('#totalStat').textContent=recipes.length;const now=new Date();document.querySelector('#monthStat').textContent=recipes.filter(r=>r.date?.slice(0,7)===`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`).length;document.querySelector('#favoriteStat').textContent=recipes.filter(r=>r.favorite).length;const rated=recipes.filter(r=>+r.rating>0);document.querySelector('#avgStat').textContent=rated.length?(rated.reduce((s,r)=>s+(+r.rating),0)/rated.length).toFixed(1)+'/5':'—';
 }
@@ -243,7 +243,7 @@ document.querySelector('#closeForm').onclick=document.querySelector('#cancelForm
 document.querySelector('#detailOverlay').addEventListener('click',e=>{if(e.target.id==='detailOverlay')closeDetail()});
 document.querySelectorAll('#search,#category,#method,#month,#sort,#onlyFav').forEach(el=>el.addEventListener('input',render));
 document.querySelector('#resetFilters').onclick=()=>{['search','category','method','month','onlyFav'].forEach(id=>document.querySelector('#'+id).value='');document.querySelector('#sort').value='new';render()};
-document.querySelector('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'In cucina, per forza e per diletto',version:'RCT261227.14',recipes},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='RCT261227.14_backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.querySelector('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'In cucina, per forza e per diletto',version:'RCT261227.15',recipes},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='RCT261227.15_backup.json';a.click();URL.revokeObjectURL(a.href)};
 document.querySelector('#importBtn').onclick=()=>document.querySelector('#importFile').click();
 document.querySelector('#importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());const incoming=Array.isArray(data)?data:data.recipes;if(!Array.isArray(incoming))throw Error('Formato non valido');if(confirm(`Importare ${incoming.length} ricette? L'archivio attuale verrà sostituito.`)){recipes=incoming;await persist();render();toast('Backup importato')}}catch(err){alert('Impossibile importare il file JSON: '+err.message)}e.target.value=''};
 const months=new Set(recipes.map(r=>r.date?.slice(0,7)).filter(Boolean));const msel=document.querySelector('#month');[...months].sort().reverse().forEach(m=>{const [y,mo]=m.split('-');const o=document.createElement('option');o.value=m;o.textContent=new Date(+y,+mo-1,1).toLocaleDateString('it-IT',{month:'long',year:'numeric'});msel.append(o)});
