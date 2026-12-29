@@ -2,15 +2,16 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>In cucina, per forza e per diletto · RCT261229.04</title>
+<title>In cucina, per forza e per diletto · RCT261229.08</title>
 <style>
 :root{--bg:#141619;--panel:#1d2125;--panel2:#252a2f;--line:#343b42;--text:#f2eee8;--muted:#a9aaa8;--accent:#d99a68;--accent2:#a9b98b;--danger:#d87970;--shadow:0 18px 55px #0008}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
 button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1800px;margin:auto;padding:0 28px}
 header{position:relative;padding:34px 0 24px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 82% 0%,#68452c33,transparent 42%),linear-gradient(115deg,#191c20,#17191c)}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:18px}.eyebrow{font-size:11px;letter-spacing:.23em;color:var(--accent);font-weight:750;text-transform:uppercase}
-h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em;line-height:1.04;font-size:clamp(34px,5vw,66px);max-width:950px;margin:12px 0 4px}
+h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em;line-height:1.04;font-size:clamp(34px,4.6vw,62px);white-space:nowrap;max-width:none;margin:12px 0 4px}
 .subtitle{font:italic 22px Georgia,serif;color:#d9a77f;margin:8px 0 0}.header-note{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:22px}
 .header-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .btn{border:1px solid var(--line);background:#252a2f;color:var(--text);padding:10px 14px;border-radius:9px;font-weight:650;font-size:13px;transition:.2s}
@@ -58,11 +59,12 @@ footer{border-top:1px solid var(--line);padding:20px 0 35px;color:#777e80;font-s
 @media(max-width:600px){.version-mark{top:7px;right:13px;font-size:9px}.topline{padding-top:12px}}
 
 @media(max-width:1250px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){h1{white-space:normal}}
 @media(max-width:850px){.shell{padding:0 18px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}.detail-columns{grid-template-columns:1fr}.quickfacts{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.shell{padding:0 13px}header{padding:25px 0 19px}.topline{align-items:flex-start;flex-direction:column}.header-actions{justify-content:flex-start}.header-actions .btn{padding:8px 10px}.subtitle{font-size:19px}.header-note{margin-top:15px}.stats{gap:8px}.stat{padding:11px}.stat b{font-size:23px}.filters{grid-template-columns:1fr 1fr}.filters .search{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-body{padding:10px}.card-title{font-size:17px;min-height:40px}.card-meta{font-size:9px}.card-foot{font-size:10px}.overlay{padding:0}.detail{border-radius:0;border:0;min-height:100vh}.detail-hero{height:290px}.detail-inner{padding:20px 16px}.quickfacts{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.modal-form{margin:0;min-height:100vh;border-radius:0;padding:20px}.toolbar{align-items:flex-start;flex-direction:column}}
 @media(min-width:1500px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
-/* RCT261229.04 – editor completo con archivio Supabase condiviso */
+/* RCT261229.08 – editor completo con archivio Supabase condiviso */
 .method-picker{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .method-choice{display:inline-flex;align-items:center;gap:7px;background:#252a2f;border:1px solid var(--line);border-radius:8px;padding:8px 11px;color:var(--text);font-size:13px}
 .method-choice input{accent-color:var(--accent)}
@@ -84,17 +86,17 @@ footer{border-top:1px solid var(--line);padding:20px 0 35px;color:#777e80;font-s
 </style>
 </head>
 <body>
-<header><div class="shell"><div class="version-mark"><span class="version-code">RCT261229.04</span><span class="version-rev">REV. 04</span></div>
+<header><div class="shell"><div class="version-mark"><span class="version-code">RCT261229.08</span><span class="version-rev">REV. 08</span></div>
   <div class="topline">
-    <div><div class="eyebrow">Il mio ricettario · archivio condiviso <span style="float:right">RCT261229.04</span></div>
+    <div><div class="eyebrow">Il mio ricettario · archivio condiviso <span style="float:right">RCT261229.08</span></div>
       <h1>In cucina, per forza e per diletto</h1>
       <div class="subtitle">O cucino o non magno</div>
       <div class="header-note">Ricette provate · esperimenti · cose buone da rifare</div><div class="header-note" id="cloudStatus" style="margin-top:7px;color:var(--accent2)">Connessione archivio in corso…</div>
     </div>
-    <div class="header-actions"><button class="btn" id="authBtn">Accedi amministratore</button>
-      <button class="btn primary" id="addBtn">＋ Nuova ricetta</button>
-      <button class="btn" id="exportBtn">Esporta backup</button>
-      <button class="btn" id="importBtn">Importa backup</button>
+    <div class="header-actions"><button class="btn" id="authBtn">Admin</button>
+      <button class="btn primary" id="addBtn">＋ Ricetta</button>
+      <button class="btn" id="exportBtn">Export</button>
+      <button class="btn" id="importBtn">Import</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
     </div>
   </div>
@@ -117,7 +119,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 35px;color:#777e80;font-s
   </section>
   <section class="grid" id="recipeGrid"></section>
 </main>
-<footer><div class="shell">RCT261229.04 · Archivio condiviso · Dati e fotografie sincronizzati tramite Supabase.</div></footer>
+<footer><div class="shell">RCT261229.08 · Archivio condiviso · Dati e fotografie sincronizzati tramite Supabase.</div></footer>
 
 <div class="overlay" id="detailOverlay"><article class="detail" id="detailContent"></article></div>
 <div class="overlay" id="formOverlay"><section class="modal-form">
@@ -153,6 +155,7 @@ const SUPABASE_URL='https://jswvnplvlmpeyqasrlqo.supabase.co';
 const SUPABASE_KEY='sb_publishable_4rC_NySUqZ0zrj11ZtHyIw_SUW6-N3B';
 const STORAGE_BUCKET='ricette-foto';
 const ADMIN_UID='9e21c7ee-14db-4174-8822-3faa0e2cd6b4';
+if(!window.supabase?.createClient)throw new Error('Libreria Supabase non caricata: controlla la connessione internet e ricarica.');
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let storageReady=false,currentUser=null;
 function setCloudStatus(msg){const el=document.querySelector('#cloudStatus');if(el)el.textContent=msg}
@@ -202,7 +205,7 @@ async function fetchCloudRecipes(){
   const ingredients=(ir.data||[]).filter(x=>x.recipe_id===row.id).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)).map(x=>({name:x.name,qty:x.quantity_text||'',...(x.price_per_kg!==null&&x.price_per_kg!==undefined?{priceKg:Number(x.price_per_kg)}:{})}));
   const steps=(sr.data||[]).filter(x=>x.recipe_id===row.id).sort((a,b)=>(a.sort_order??a.step_number??0)-(b.sort_order??b.step_number??0)).map(x=>({text:x.instructions||x.title||'',photo:x.image_path||''}));
   const media=(mr.data||[]).find(x=>x.recipe_id===row.id);
-  return {id:Number(row.legacy_id)||0,_uuid:row.id,date:row.date||'',title:row.title||'',category:row.category||'Altro',method:row.method||'',methods:Array.isArray(row.methods)?row.methods:(row.method||'').split(/\s*\+\s*/).filter(Boolean),difficulty:row.difficulty||'',servings:Number(row.servings)||2,prep:Number(row.prep)||0,cook:Number(row.cook)||0,rating:Number(row.rating)||0,traditional:!!(row.traditional??row.is_traditional),favorite:!!row.favorite,cover:row.cover_image_path||'',finalPhoto:row.final_image_path||'',youtube:row.youtube||'',notes:row.notes||row.description||'',ingredients,steps,gallery:Array.isArray(media?.gallery)?media.gallery:[]};
+  return {id:Number(row.legacy_id)||0,_uuid:row.id,date:row.date||'',title:row.title||'',category:row.category||'Altro',method:row.method||'',methods:Array.isArray(row.methods)?row.methods:(row.method||'').split(/\s*\+\s*/).filter(Boolean),difficulty:row.difficulty||'',servings:Number(row.servings)||2,prep:Number(row.prep)||0,cook:Number(row.cook)||0,rating:Number(row.rating)||0,traditional:!!(row.traditional||row.is_traditional),favorite:!!row.favorite,cover:row.cover_image_path||'',finalPhoto:row.final_image_path||'',youtube:row.youtube||'',notes:row.notes||row.description||'',ingredients,steps,gallery:Array.isArray(media?.gallery)?media.gallery:[]};
  });
 }
 async function saveCloudRecipe(recipe){
@@ -227,9 +230,11 @@ async function saveCloudRecipe(recipe){
  const {error:gm}=await supabaseClient.from('recipe_media').upsert({recipe_id:rid,gallery},{onConflict:'recipe_id'});if(gm)throw gm;
  return rid;
 }
-async function persist(){
+async function persist(recipeId){
  if(!isAdmin())throw new Error('Accesso amministratore richiesto.');
- saveQueue=saveQueue.catch(()=>{}).then(async()=>{for(const r of recipes)await saveCloudRecipe(r);return true});
+ const target=recipes.find(r=>r.id===recipeId);
+ if(!target)throw new Error('Ricetta da salvare non trovata.');
+ saveQueue=saveQueue.catch(()=>{}).then(()=>saveCloudRecipe(target));
  try{await saveQueue;return true}catch(err){console.error('Errore Supabase:',err);alert('Salvataggio non riuscito su Supabase: '+err.message);return false}
 }
 async function initStorage(){
@@ -257,15 +262,18 @@ function render(){
  <div class="card-body"><div class="card-meta"><span>${dateFmt(r.date)}</span><span>${esc(methodText(r))}</span></div><div class="card-title">${esc(r.title)}</div><div class="card-foot"><span>${totalTime(r)} min · ${r.servings||2} porz. · ${recipeCost(r).valid?(recipeCost(r).excluded?"Parz. ":"")+costText([recipeCost(r).low,recipeCost(r).high]):"Costo n.d."}</span>${stars(+r.rating||0)}</div></div></article>`).join(''):'<div class="empty">Nessuna ricetta trovata.<br>Prova a modificare i filtri oppure aggiungi una nuova ricetta.</div>';
  document.querySelector('#totalStat').textContent=recipes.length;const now=new Date();document.querySelector('#monthStat').textContent=recipes.filter(r=>r.date?.slice(0,7)===`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`).length;document.querySelector('#favoriteStat').textContent=recipes.filter(r=>r.favorite).length;const rated=recipes.filter(r=>+r.rating>0);document.querySelector('#avgStat').textContent=rated.length?(rated.reduce((s,r)=>s+(+r.rating),0)/rated.length).toFixed(1)+'/5':'—';
 }
-async function toggleFav(id){const r=recipes.find(x=>x.id===id);if(!r||!storageReady)return;const previous=!!r.favorite;r.favorite=!previous;if(await persist())render();else r.favorite=previous}
+async function toggleFav(id){const r=recipes.find(x=>x.id===id);if(!r||!storageReady)return;const previous=!!r.favorite;r.favorite=!previous;if(await persist(id))render();else r.favorite=previous}
 function youtubeEmbed(url=''){try{const u=new URL(url);let id=u.hostname.includes('youtu.be')?u.pathname.slice(1):u.searchParams.get('v');if(!id&&u.pathname.includes('/embed/'))id=u.pathname.split('/embed/')[1];return id?`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`:''}catch{return ''}}
 
 function massKgRange(qty){
- const s=String(qty||'').toLowerCase().replace(/,/g,'.');
- const unit=s.match(/\b(kg|g)\b/);if(!unit)return null;
+ // Riconosce g, gr, grammi e kg anche senza spazio (es. 200g / 100gr).
+ // Le quantità non espresse in peso (ml, cucchiai, pezzi, q.b.) restano escluse.
+ const s=String(qty||'').toLowerCase().replace(/,/g,'.').replace(/\u00a0/g,' ').trim();
+ const unit=s.match(/(?:^|\s|\d)(kg|g|gr|grammi?)\.?\s*$/i);
+ if(!unit)return null;
  const nums=[...s.matchAll(/\d+(?:\.\d+)?/g)].map(m=>Number(m[0]));
  if(!nums.length)return null;
- const factor=unit[1]==='g'?0.001:1;
+ const factor=unit[1].toLowerCase()==='kg'?1:0.001;
  return [Math.min(...nums)*factor,Math.max(...nums)*factor];
 }
 function money(v){return new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(v)}
@@ -306,7 +314,7 @@ async function addDetailPhotos(id,files){
  try{
   const added=await Promise.all([...files].map(imageToDataURL));
   const previous=[...(r.gallery||[])];r.gallery=[...previous,...added.filter(Boolean)];
-  if(!await persist()){r.gallery=previous;return}openDetail(id);render();toast(`${added.length} foto aggiunte alla ricetta`);
+  if(!await persist(id)){r.gallery=previous;return}openDetail(id);render();toast(`${added.length} foto aggiunte alla ricetta`);
  }catch(err){alert('Non è stato possibile caricare le foto: '+err.message)}
 }
 function showPhoto(src){const box=document.getElementById('photoLightbox'),img=document.getElementById('photoLightboxImage');if(!box||!img)return;img.src=src;box.classList.add('open')}
@@ -318,11 +326,11 @@ async function deleteRecipePhoto(id,kind,index){
  if(kind==='step'){if(r.steps?.[index])delete r.steps[index].photo}
  else if(kind==='final')r.finalPhoto='';
  else if(kind==='gallery')r.gallery.splice(index,1);
- if(!await persist()){r.steps=previous.steps;r.finalPhoto=previous.finalPhoto;r.gallery=previous.gallery;return}openDetail(id);render();toast('Foto eliminata');
+ if(!await persist(id)){r.steps=previous.steps;r.finalPhoto=previous.finalPhoto;r.gallery=previous.gallery;return}openDetail(id);render();toast('Foto eliminata');
 }
 async function uploadStepPhoto(id,index,file){
  const r=recipes.find(x=>x.id===id);if(!r||!file)return;
- try{const photo=await imageToDataURL(file),previous=JSON.parse(JSON.stringify(r.steps));if(!r.steps[index]||typeof r.steps[index]!=='object')r.steps[index]={text:String(r.steps[index]||'')};r.steps[index].photo=photo;if(!await persist()){r.steps=previous;return}openDetail(id);render();toast('Foto del passaggio aggiornata')}
+ try{const photo=await imageToDataURL(file),previous=JSON.parse(JSON.stringify(r.steps));if(!r.steps[index]||typeof r.steps[index]!=='object')r.steps[index]={text:String(r.steps[index]||'')};r.steps[index].photo=photo;if(!await persist(id)){r.steps=previous;return}openDetail(id);render();toast('Foto del passaggio aggiornata')}
  catch(err){alert('Non è stato possibile caricare la foto: '+err.message)}
 }
 function scaleIngredients(id,servings){const r=recipes.find(x=>x.id===id);const list=document.querySelector('#ingredientList');if(!r||!list)return;const ratio=(+servings||r.servings)/(+r.servings||1);list.innerHTML=(r.ingredients||[]).map(i=>{const raw=String(i.qty||'');const match=raw.match(/^\s*(\d+(?:[.,]\d+)?)(.*)$/);const qty=match?(Number(match[1].replace(',','.'))*ratio).toLocaleString('it-IT',{maximumFractionDigits:2})+match[2]:raw;return `<li><span>${esc(i.name)}</span><span>${esc(qty)}</span></li>`}).join('');}
@@ -357,7 +365,7 @@ document.querySelector('#recipeForm').addEventListener('submit',async e=>{e.prev
   const galleryUploads=await Promise.all([...f.elements.galleryFiles.files].map(imageToDataURL));
   const obj={title:d.get('title').trim(),date:d.get('date'),category:d.get('category'),methods,method:methods.join(' + '),difficulty:d.get('difficulty'),servings:+d.get('servings')||2,prep:+d.get('prep')||0,cook:+d.get('cook')||0,rating:+d.get('rating')||0,traditional:d.get('traditional')==='yes',cover:coverUpload||d.get('cover').trim()||(old?.cover||''),finalPhoto:finalUpload||d.get('finalPhoto').trim()||(old?.finalPhoto||''),gallery:galleryUploads.length?([...((old?.gallery)||[]),...galleryUploads]):(old?.gallery||[]),youtube:d.get('youtube').trim(),notes:d.get('notes').trim(),ingredients,steps};
   if(editingId){Object.assign(old,obj)}else{obj.id=Math.max(0,...recipes.map(r=>+r.id||0))+1;obj.favorite=false;recipes.push(obj)}
-  const saved=await persist();if(!saved)throw new Error('Salvataggio non confermato su IndexedDB. La ricetta resta aperta: esporta un backup prima di riprovare.');closeForm();render();toast(editingId?'Ricetta aggiornata':'Ricetta salvata');editingId=null;
+  const saved=await persist(obj.id);if(!saved)throw new Error('Salvataggio non confermato su Supabase. La ricetta resta aperta: puoi riprovare.');closeForm();render();toast(editingId?'Ricetta aggiornata':'Ricetta salvata');editingId=null;
  }catch(err){alert('Non è stato possibile salvare la ricetta: '+err.message)}
 });
 document.querySelector('#addBtn').onclick=()=>{editingId=null;document.querySelector('#formTitle').textContent='Nuova ricetta';const f=document.querySelector('#recipeForm');f.reset();f.elements.date.value=new Date().toISOString().slice(0,10);stepDraft=[{text:'',photo:''}];renderStepEditor();renderMethodOptions(['Padella']);showForm()};
@@ -365,7 +373,7 @@ document.querySelector('#closeForm').onclick=document.querySelector('#cancelForm
 document.querySelector('#detailOverlay').addEventListener('click',e=>{if(e.target.id==='detailOverlay')closeDetail()});
 document.querySelectorAll('#search,#category,#method,#month,#sort,#onlyFav').forEach(el=>el.addEventListener('input',render));
 document.querySelector('#resetFilters').onclick=()=>{['search','category','method','month','onlyFav'].forEach(id=>document.querySelector('#'+id).value='');document.querySelector('#sort').value='new';render()};
-document.querySelector('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'In cucina, per forza e per diletto',version:'RCT261229.04',recipes},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='RCT261229.04_backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.querySelector('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'In cucina, per forza e per diletto',version:'RCT261229.08',recipes},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='RCT261229.08_backup.json';a.click();URL.revokeObjectURL(a.href)};
 document.querySelector('#importBtn').onclick=()=>document.querySelector('#importFile').click();
 document.querySelector('#importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(!storageReady||!isAdmin())throw Error('Accedi come amministratore per importare.');const data=JSON.parse(await file.text());const incoming=Array.isArray(data)?data:data.recipes;if(!Array.isArray(incoming))throw Error('Formato non valido');if(confirm(`Importare ${incoming.length} ricette? Le ricette cloud esistenti non verranno cancellate.`)){for(const rec of incoming){const found=recipes.find(x=>x._uuid&&String(x.title).toLowerCase()===String(rec.title).toLowerCase());if(found)rec._uuid=found._uuid;await saveCloudRecipe(rec)}recipes=await fetchCloudRecipes();render();toast('Backup importato nel cloud')}}catch(err){alert('Impossibile importare il file JSON: '+err.message)}e.target.value=''};
 const months=new Set(recipes.map(r=>r.date?.slice(0,7)).filter(Boolean));const msel=document.querySelector('#month');[...months].sort().reverse().forEach(m=>{const [y,mo]=m.split('-');const o=document.createElement('option');o.value=m;o.textContent=new Date(+y,+mo-1,1).toLocaleDateString('it-IT',{month:'long',year:'numeric'});msel.append(o)});
