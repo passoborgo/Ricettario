@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>In cucina, per forza e per diletto · RCT261229.12</title>
+<title>In cucina, per forza e per diletto · RCT270101.11</title>
 <style>
 :root{--bg:#141619;--panel:#1d2125;--panel2:#252a2f;--line:#343b42;--text:#f2eee8;--muted:#a9aaa8;--accent:#d99a68;--accent2:#a9b98b;--danger:#d87970;--shadow:0 18px 55px #0008}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -64,7 +64,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 35px;color:#777e80;font-s
 @media(max-width:600px){.shell{padding:0 13px}header{padding:25px 0 19px}.topline{align-items:flex-start;flex-direction:column}.header-actions{justify-content:flex-start}.header-actions .btn{padding:8px 10px}.subtitle{font-size:19px}.header-note{margin-top:15px}.stats{gap:8px}.stat{padding:11px}.stat b{font-size:23px}.filters{grid-template-columns:1fr 1fr}.filters .search{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-body{padding:10px}.card-title{font-size:17px;min-height:40px}.card-meta{font-size:9px}.card-foot{font-size:10px}.overlay{padding:0}.detail{border-radius:0;border:0;min-height:100vh}.detail-hero{height:290px}.detail-inner{padding:20px 16px}.quickfacts{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.modal-form{margin:0;min-height:100vh;border-radius:0;padding:20px}.toolbar{align-items:flex-start;flex-direction:column}}
 @media(min-width:1500px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
-/* RCT261229.12 – editor completo con archivio Supabase condiviso */
+/* RCT270101.11 – editor completo con archivio Supabase condiviso */
 .method-picker{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .method-choice{display:inline-flex;align-items:center;gap:7px;background:#252a2f;border:1px solid var(--line);border-radius:8px;padding:8px 11px;color:var(--text);font-size:13px}
 .method-choice input{accent-color:var(--accent)}
@@ -83,14 +83,27 @@ footer{border-top:1px solid var(--line);padding:20px 0 35px;color:#777e80;font-s
 .step-photo-wrap{align-self:stretch;min-height:0;max-height:220px;overflow:hidden}
 .step-photo-wrap img{width:100%;height:100%;min-height:0;max-height:220px;object-fit:contain;object-position:center;background:#15191c;border:1px solid var(--line);border-radius:8px;cursor:zoom-in}
 @media(max-width:600px){.step-editor-body{grid-template-columns:1fr}.step-image-control{grid-template-columns:1fr 110px;align-items:center}.step-preview{height:76px}.step-row{grid-template-columns:minmax(0,1fr) 112px;gap:10px}.step-photo-wrap{max-height:180px}.step-photo-wrap img{max-height:180px}}
+
+.card-prep-count{display:inline-flex;align-items:center;gap:5px;margin-top:7px;padding:3px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:600 10px/1.35 Inter,system-ui,sans-serif;letter-spacing:.04em;background:rgba(255,255,255,.035)}
+.card-prep-count::before{content:'↻';font-size:12px;color:var(--accent)}
+
+
+.recipe-filters{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1;min-width:0;flex-wrap:wrap}
+.recipe-filters .field{width:auto;min-width:145px;max-width:210px;padding:8px 10px;font-size:13px}
+.ingredient-search-wrap{flex:1 1 190px;min-width:165px;max-width:230px}
+.ingredient-search-wrap .field{width:100%;max-width:none}
+@media(max-width:760px){.recipe-toolbar{align-items:stretch;flex-direction:column;gap:10px}.recipe-toolbar-left{min-width:0}.recipe-filters{justify-content:flex-start}.recipe-filters .field{flex:1;min-width:135px;max-width:none}.ingredient-search-wrap{flex:1 1 100%;max-width:none}}
+
+.inline-flag{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#202428;color:var(--text);font-size:13px;white-space:nowrap;cursor:pointer}
+.inline-flag input{width:15px;height:15px;margin:0;accent-color:var(--accent);cursor:pointer}
 </style>
 </head>
 <body>
-<header><div class="shell"><div class="version-mark"><span class="version-code">RCT261229.12</span><span class="version-rev">REV. 08</span></div>
+<header><div class="shell"><div class="version-mark"><span class="version-code">RCT270101.11</span><span class="version-rev">REV. 11</span></div>
   <div class="topline">
-    <div><div class="eyebrow">Il mio ricettario · archivio condiviso <span style="float:right">RCT261229.12</span></div>
+    <div><div class="eyebrow">Il mio ricettario · archivio condiviso</div>
       <h1>In cucina, per forza e per diletto</h1>
-      <div class="subtitle">O cucino o non magno</div>
+      <div class="subtitle">…se non cucino io non si mangia</div>
       <div class="header-note">Ricette provate · esperimenti · cose buone da rifare</div><div class="header-note" id="cloudStatus" style="margin-top:7px;color:var(--accent2)">Connessione archivio in corso…</div>
     </div>
     <div class="header-actions"><button class="btn" id="authBtn">Admin</button>
@@ -108,18 +121,10 @@ footer{border-top:1px solid var(--line);padding:20px 0 35px;color:#777e80;font-s
     <div class="stat"><b id="favoriteStat">0</b><span>Preferite</span></div>
     <div class="stat"><b id="avgStat">—</b><span>Voto medio</span></div>
   </div>
-  <div class="toolbar"><div><span class="section-title">Le ricette</span><span class="count" id="resultCount"></span></div><button class="btn ghost small" id="resetFilters">Azzera filtri</button></div>
-  <section class="filters" aria-label="Filtri ricette">
-    <input class="field search" id="search" placeholder="⌕ Cerca ricetta o ingrediente...">
-    <select class="field" id="category"><option value="">Tutte le categorie</option><option>Primi</option><option>Secondi</option><option>Contorni</option><option>Dolci</option><option>Pane e lievitati</option><option>Altro</option></select>
-    <select class="field" id="method"><option value="">Tutti i metodi</option><option>Padella</option><option>Forno</option><option>Friggitrice ad aria</option><option>Vaporiera</option><option>Griglia</option><option>Pentola</option><option>Altro</option></select>
-    <select class="field" id="month"><option value="">Tutti i mesi</option></select>
-    <select class="field" id="sort"><option value="new">Più recenti</option><option value="old">Più vecchie</option><option value="rating">Voto più alto</option><option value="az">Nome A–Z</option><option value="time">Più veloci</option></select>
-    <select class="field" id="onlyFav"><option value="">Tutte</option><option value="yes">Solo preferite ★</option></select>
-  </section>
+  <div class="toolbar recipe-toolbar"><div class="recipe-toolbar-left"><span class="section-title">Le ricette</span><span class="count" id="resultCount"></span></div><div class="recipe-filters" aria-label="Filtri ricette"><div class="ingredient-search-wrap"><input class="field" id="ingredientFilter" list="ingredientOptions" placeholder="Cerca ingrediente…" autocomplete="off" aria-label="Cerca ingrediente"><datalist id="ingredientOptions"></datalist></div><select class="field" id="categoryFilter" aria-label="Filtra per categoria"><option value="">Tutte le categorie</option><option>Primi</option><option>Secondi</option><option>Contorni</option><option>Dolci</option><option>Pane e lievitati</option><option>Altro</option></select><select class="field" id="method" aria-label="Filtra per metodo di cottura"><option value="">Tutti i metodi</option><option>Padella</option><option>Forno</option><option>Friggitrice ad aria</option><option>Vaporiera</option><option>Griglia</option><option>Pentola</option><option>Altro</option></select><label class="inline-flag"><input type="checkbox" id="favoriteFilter"><span>Preferiti</span></label><label class="inline-flag"><input type="checkbox" id="traditionalFilter"><span>Tradizione</span></label><button class="btn ghost small" id="resetFilters">Azzera</button></div></div>
   <section class="grid" id="recipeGrid"></section>
 </main>
-<footer><div class="shell">RCT261229.12 · Archivio condiviso · Dati e fotografie sincronizzati tramite Supabase.</div></footer>
+<footer><div class="shell">RCT270101.11 · Archivio condiviso · Dati e fotografie sincronizzati tramite Supabase.</div></footer>
 
 <div class="overlay" id="detailOverlay"><article class="detail" id="detailContent"></article></div>
 <div class="overlay" id="formOverlay"><section class="modal-form">
@@ -129,7 +134,11 @@ footer{border-top:1px solid var(--line);padding:20px 0 35px;color:#777e80;font-s
       <div class="form-field wide"><label class="form-label">Nome ricetta *</label><input class="field" name="title" required placeholder="Es. Agnello in padella"></div>
       <div class="form-field"><label class="form-label">Data preparazione</label><input class="field" type="date" name="date" required></div>
       <div class="form-field"><label class="form-label">Categoria</label><select class="field" name="category"><option>Primi</option><option selected>Secondi</option><option>Contorni</option><option>Dolci</option><option>Pane e lievitati</option><option>Altro</option></select></div>
-      <div class="form-field wide"><label class="form-check"><input type="checkbox" name="traditional" value="yes"><span><strong>Tradizione!</strong> Segna questa ricetta come piatto tipico della tradizione.</span></label></div>
+      <div class="form-field wide"><label class="form-check"><input type="checkbox" name="traditional" value="yes"><span><strong>Tradizione</strong> Segna questa ricetta come piatto tipico della tradizione.</span></label></div>
+      <div class="form-field"><label class="form-check"><input type="checkbox" name="seasonal" value="yes"><span><strong>Stagionale</strong> Ricetta legata a un periodo dell’anno</span></label><input class="field" name="seasonalPeriod" placeholder="Periodo ideale (es. novembre–gennaio)"></div>
+      <div class="form-field"><label class="form-label">Accompagnare con</label><input class="field" name="accompaniment" placeholder="Contorno, vino o abbinamento"></div>
+      <div class="form-field"><label class="form-label">Qualità / prezzo</label><select class="field" name="valueRating"><option value="">Da valutare</option><option value="1">Ingiustificabile</option><option value="2">Corretto</option><option value="3">Assolutamente sì</option></select></div>
+      <div class="form-field"><label class="form-label">Preparazioni effettuate</label><input class="field" name="prepCount" type="number" min="0" value="0"></div>
       <div class="form-field wide"><label class="form-label">Metodi di cottura (puoi selezionarne più di uno)</label><div class="method-picker" id="methodOptions"></div><div class="method-actions"><button type="button" class="btn small" id="addMethodBtn">＋ Nuovo metodo</button><small style="color:var(--muted)">I nuovi metodi saranno disponibili anche nelle prossime ricette.</small></div></div>
       <div class="form-field"><label class="form-label">Difficoltà</label><select class="field" name="difficulty"><option>Facile</option><option>Media</option><option>Impegnativa</option></select></div>
       <div class="form-field"><label class="form-label">Porzioni</label><input class="field" type="number" min="1" name="servings" value="2"></div>
@@ -156,7 +165,7 @@ const SUPABASE_KEY='sb_publishable_4rC_NySUqZ0zrj11ZtHyIw_SUW6-N3B';
 const STORAGE_BUCKET='ricette-foto';
 const ADMIN_UID='9e21c7ee-14db-4174-8822-3faa0e2cd6b4';
 if(!window.supabase?.createClient)throw new Error('Libreria Supabase non caricata: controlla la connessione internet e ricarica.');
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.localStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let storageReady=false,currentUser=null;
 function setCloudStatus(msg){const el=document.querySelector('#cloudStatus');if(el)el.textContent=msg}
 function isAdmin(){return !!currentUser&&currentUser.id===ADMIN_UID}
@@ -190,6 +199,14 @@ async function uploadImage(value,folder){
  if(error)throw error;
  return supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
 }
+function unpackRecipeNotes(raw=''){const marker='\\n[[RCTMETA:';const i=String(raw||'').lastIndexOf(marker);if(i<0)return {notes:String(raw||''),meta:{}};try{return {notes:String(raw).slice(0,i),meta:JSON.parse(String(raw).slice(i+marker.length,-2))}}catch{return {notes:String(raw||''),meta:{}}}}
+function packRecipeNotes(recipe){const notes=String(recipe.notes||'');const meta={seasonal:!!recipe.seasonal,seasonalPeriod:recipe.seasonalPeriod||'',accompaniment:recipe.accompaniment||'',valueRating:recipe.valueRating||'',prepCount:+recipe.prepCount||0};return notes+'\\n[[RCTMETA:'+JSON.stringify(meta)+']]'}
+function resolveStoredImage(value){
+ const v=String(value||'').trim();if(!v)return '';
+ if(/^https?:\/\//i.test(v)||/^data:image\//i.test(v)||v.startsWith('blob:'))return v;
+ const clean=v.replace(/^\/+/, '').replace(/^storage\/v1\/object\/public\/ricette-foto\//,'');
+ try{return supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(clean).data.publicUrl||v}catch(err){console.warn('Impossibile risolvere immagine Supabase:',v,err);return v}
+}
 async function fetchCloudRecipes(){
  const {data:rows,error}=await supabaseClient.from('recipes').select('*').order('date',{ascending:false});
  if(error)throw error;
@@ -203,16 +220,17 @@ async function fetchCloudRecipes(){
  if(ir.error)throw ir.error;if(sr.error)throw sr.error;if(mr.error)throw mr.error;
  return rows.map(row=>{
   const ingredients=(ir.data||[]).filter(x=>x.recipe_id===row.id).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)).map(x=>({name:x.name,qty:x.quantity_text||'',...(x.price_per_kg!==null&&x.price_per_kg!==undefined?{priceKg:Number(x.price_per_kg)}:{})}));
-  const steps=(sr.data||[]).filter(x=>x.recipe_id===row.id).sort((a,b)=>(a.sort_order??a.step_number??0)-(b.sort_order??b.step_number??0)).map(x=>({text:x.instructions||x.title||'',photo:x.image_path||''}));
+  const steps=(sr.data||[]).filter(x=>x.recipe_id===row.id).sort((a,b)=>(a.sort_order??a.step_number??0)-(b.sort_order??b.step_number??0)).map(x=>({text:x.instructions||x.title||'',photo:resolveStoredImage(x.image_path||'')}));
   const media=(mr.data||[]).find(x=>x.recipe_id===row.id);
-  return {id:Number(row.legacy_id)||0,_uuid:row.id,date:row.date||'',title:row.title||'',category:row.category||'Altro',method:row.method||'',methods:Array.isArray(row.methods)?row.methods:(row.method||'').split(/\s*\+\s*/).filter(Boolean),difficulty:row.difficulty||'',servings:Number(row.servings)||2,prep:Number(row.prep)||0,cook:Number(row.cook)||0,rating:Number(row.rating)||0,traditional:!!(row.traditional||row.is_traditional),favorite:!!row.favorite,cover:row.cover_image_path||'',finalPhoto:row.final_image_path||'',youtube:row.youtube||'',notes:row.notes||row.description||'',ingredients,steps,gallery:Array.isArray(media?.gallery)?media.gallery:[]};
+  const storedNotes=unpackRecipeNotes(row.notes||row.description||'');
+  return {id:Number(row.legacy_id)||0,_uuid:row.id,date:row.date||'',title:row.title||'',category:row.category||'Altro',method:row.method||'',methods:Array.isArray(row.methods)?row.methods:(row.method||'').split(/\s*\+\s*/).filter(Boolean),difficulty:row.difficulty||'',servings:Number(row.servings)||2,prep:Number(row.prep)||0,cook:Number(row.cook)||0,rating:Number(row.rating)||0,traditional:!!(row.traditional||row.is_traditional),favorite:!!row.favorite,cover:resolveStoredImage(row.cover_image_path||''),finalPhoto:resolveStoredImage(row.final_image_path||''),youtube:row.youtube||'',notes:storedNotes.notes,seasonal:!!storedNotes.meta.seasonal,seasonalPeriod:storedNotes.meta.seasonalPeriod||'',accompaniment:storedNotes.meta.accompaniment||'',valueRating:storedNotes.meta.valueRating||'',prepCount:+storedNotes.meta.prepCount||0,ingredients,steps,gallery:Array.isArray(media?.gallery)?media.gallery.map(resolveStoredImage):[]};
  });
 }
 async function saveCloudRecipe(recipe){
  if(!isAdmin())throw new Error('Devi accedere come amministratore.');
  const cover=await uploadImage(recipe.cover,`recipes/${recipe.id}/cover`);
  const finalPhoto=await uploadImage(recipe.finalPhoto,`recipes/${recipe.id}/final`);
- const base={legacy_id:Number(recipe.id)||null,date:recipe.date||null,title:recipe.title,description:recipe.notes||'',category:recipe.category||'Altro',method:recipe.method||'',methods:methodList(recipe),difficulty:recipe.difficulty||'',servings:Number(recipe.servings)||2,prep:Number(recipe.prep)||0,cook:Number(recipe.cook)||0,rating:Number(recipe.rating)||0,traditional:!!recipe.traditional,is_traditional:!!recipe.traditional,favorite:!!recipe.favorite,cover_image_path:cover,final_image_path:finalPhoto,youtube:recipe.youtube||'',notes:recipe.notes||''};
+ const base={legacy_id:Number(recipe.id)||null,date:recipe.date||null,title:recipe.title,description:recipe.notes||'',category:recipe.category||'Altro',method:recipe.method||'',methods:methodList(recipe),difficulty:recipe.difficulty||'',servings:Number(recipe.servings)||2,prep:Number(recipe.prep)||0,cook:Number(recipe.cook)||0,rating:Number(recipe.rating)||0,traditional:!!recipe.traditional,is_traditional:!!recipe.traditional,favorite:!!recipe.favorite,cover_image_path:cover,final_image_path:finalPhoto,youtube:recipe.youtube||'',notes:packRecipeNotes(recipe)};
  let rid=recipe._uuid;
  if(rid){
   const {error}=await supabaseClient.from('recipes').update(base).eq('id',rid);if(error)throw error;
@@ -264,17 +282,27 @@ function dateFmt(s){if(!s)return 'Data non indicata';const [y,m,d]=s.split('-');
 function stars(n){return n?'<span class="stars">'+('★'.repeat(n))+('☆'.repeat(5-n))+'</span>':'<span style="color:#85898b">Non valutata</span>'}
 function totalTime(r){return (+r.prep||0)+(+r.cook||0)}
 function monthNumber(r){return recipes.filter(x=>x.date?.slice(0,7)===r.date?.slice(0,7)&&((x.date||'')<(r.date||'')||((x.date||'')===(r.date||'')&&(+x.id)<(+r.id)))).length+1}
-function recipeNumber(r){return `N. ${String(r.id).padStart(3,'0')} · M. ${String(monthNumber(r)).padStart(2,'0')}`} 
+function sequenceNumber(r){
+ const ordered=[...recipes].sort((a,b)=>(a.date||'').localeCompare(b.date||'')||String(a.title||'').localeCompare(String(b.title||''))||(+a.id||0)-(+b.id||0));
+ const idx=ordered.findIndex(x=>x===r||((x._uuid&&r._uuid&&x._uuid===r._uuid)||(+x.id===+r.id)));
+ return idx>=0?idx+1:Math.max(1,+r.id||1);
+}
+function recipeNumber(r){return `N. ${String(sequenceNumber(r)).padStart(3,'0')} · M. ${String(monthNumber(r)).padStart(2,'0')}`} 
 function render(){
- const q=document.querySelector('#search').value.toLowerCase(),cat=document.querySelector('#category').value,met=document.querySelector('#method').value,mon=document.querySelector('#month').value,sort=document.querySelector('#sort').value,fav=document.querySelector('#onlyFav').value;
- let list=recipes.filter(r=>(!q||[r.title,r.category,methodText(r),...(r.ingredients||[]).map(i=>i.name)].join(' ').toLowerCase().includes(q))&&(!cat||r.category===cat)&&(!met||methodList(r).includes(met))&&(!mon||r.date?.slice(0,7)===mon)&&(!fav||r.favorite));
- list.sort((a,b)=>sort==='old'?a.date.localeCompare(b.date):sort==='rating'?(b.rating||0)-(a.rating||0):sort==='az'?a.title.localeCompare(b.title):sort==='time'?totalTime(a)-totalTime(b):b.date.localeCompare(a.date)||b.id-a.id);
+ const ingredientInput=document.querySelector('#ingredientFilter'),activeIngredient=ingredientInput.value.trim().toLocaleLowerCase('it');
+ const ingredientNames=[...new Set(recipes.flatMap(r=>(r.ingredients||[]).map(i=>String(i.name||'').trim()).filter(Boolean)))].sort((a,b)=>a.localeCompare(b,'it'));
+ document.querySelector('#ingredientOptions').innerHTML=ingredientNames.map(n=>`<option value="${esc(n)}"></option>`).join('');
+ const met=document.querySelector('#method').value,cat=document.querySelector('#categoryFilter').value;
+ const onlyFav=document.querySelector('#favoriteFilter').checked,onlyTraditional=document.querySelector('#traditionalFilter').checked;
+ let list=recipes.filter(r=>(!activeIngredient||(r.ingredients||[]).some(i=>String(i.name||'').toLocaleLowerCase('it').includes(activeIngredient)))&&(!met||methodList(r).includes(met))&&(!cat||r.category===cat)&&(!onlyFav||!!r.favorite)&&(!onlyTraditional||!!r.traditional));
+ list.sort((a,b)=>((b.date||'').localeCompare(a.date||''))||sequenceNumber(b)-sequenceNumber(a)||(+b.id)-(+a.id));
  document.querySelector('#resultCount').textContent=`· ${list.length} risultati`;
  document.querySelector('#recipeGrid').innerHTML=list.length?list.map(r=>`<article class="recipe-card" onclick="openDetail(${r.id})">
- <div class="cover">${r.cover?`<img src="${esc(r.cover)}" alt="${esc(r.title)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}<div class="cover-placeholder" style="${r.cover?'display:none':''}">In cucina</div>${r.traditional?'<span class="tradition-ribbon">Tradizione!</span>':''}<span class="card-badge" aria-label="Numero ricetta">${String(r.id).padStart(3,'0')}</span><button class="favorite ${r.favorite?'active':''}" aria-label="Preferito" onclick="event.stopPropagation();toggleFav(${r.id})">${r.favorite?'★':'☆'}</button></div>
- <div class="card-body"><div class="card-meta"><span>${dateFmt(r.date)}</span><span>${esc(methodText(r))}</span></div><div class="card-title">${esc(r.title)}</div><div class="card-foot"><span>${totalTime(r)} min · ${r.servings||2} porz. · ${recipeCost(r).valid?(recipeCost(r).excluded?"Parz. ":"")+costText([recipeCost(r).low,recipeCost(r).high]):"Costo n.d."}</span>${stars(+r.rating||0)}</div></div></article>`).join(''):'<div class="empty">Nessuna ricetta trovata.<br>Prova a modificare i filtri oppure aggiungi una nuova ricetta.</div>';
+ <div class="cover">${r.cover?`<img src="${esc(r.cover)}" alt="${esc(r.title)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}<div class="cover-placeholder" style="${r.cover?'display:none':''}">In cucina</div>${r.traditional?'<span class="tradition-ribbon">Tradizione</span>':''}<span class="card-badge" aria-label="Numero ricetta">${String(sequenceNumber(r)).padStart(3,'0')}</span><button class="favorite ${r.favorite?'active':''}" aria-label="Preferito" onclick="event.stopPropagation();toggleFav(${r.id})">${r.favorite?'★':'☆'}</button></div>
+ <div class="card-body"><div class="card-meta"><span>${dateFmt(r.date)}</span><span>${esc(methodText(r))}</span></div><div class="card-title">${esc(r.title)}</div><div class="card-prep-count">${+r.prepCount||0} ${(+r.prepCount||0)===1?"preparazione":"preparazioni"}</div>${r.seasonal?`<div class="card-meta">Stagionale · ${esc(r.seasonalPeriod||"Periodo da definire")}</div>`:""}<div class="card-foot"><span>${totalTime(r)} min · ${r.servings||2} porz. · ${recipeCost(r).valid?(recipeCost(r).excluded?"Parz. ":"")+costText([recipeCost(r).low,recipeCost(r).high]):"Costo n.d."}</span>${stars(+r.rating||0)}</div></div></article>`).join(''):'<div class="empty">Nessuna ricetta trovata.<br>Prova a modificare i filtri oppure aggiungi una nuova ricetta.</div>';
  document.querySelector('#totalStat').textContent=recipes.length;const now=new Date();document.querySelector('#monthStat').textContent=recipes.filter(r=>r.date?.slice(0,7)===`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`).length;document.querySelector('#favoriteStat').textContent=recipes.filter(r=>r.favorite).length;const rated=recipes.filter(r=>+r.rating>0);document.querySelector('#avgStat').textContent=rated.length?(rated.reduce((s,r)=>s+(+r.rating),0)/rated.length).toFixed(1)+'/5':'—';
 }
+async function markPrepared(id){const r=recipes.find(x=>x.id===id);if(!r||!storageReady||!isAdmin()){alert('Accedi come amministratore per aggiornare il contatore.');return}const old=+r.prepCount||0;r.prepCount=old+1;if(await persist(id)){openDetail(id);render();toast('Preparazione registrata')}else r.prepCount=old}
 async function toggleFav(id){const r=recipes.find(x=>x.id===id);if(!r||!storageReady)return;const previous=!!r.favorite;r.favorite=!previous;if(await persist(id))render();else r.favorite=previous}
 function youtubeEmbed(url=''){try{const u=new URL(url);let id=u.hostname.includes('youtu.be')?u.pathname.slice(1):u.searchParams.get('v');if(!id&&u.pathname.includes('/embed/'))id=u.pathname.split('/embed/')[1];return id?`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`:''}catch{return ''}}
 
@@ -300,7 +328,7 @@ function recipeCost(r){
  const valid=rows.filter(x=>x.cost),low=valid.reduce((s,x)=>s+x.cost[0],0),high=valid.reduce((s,x)=>s+x.cost[1],0);
  return {low,high,valid:valid.length,excluded:rows.length-valid.length,rows};
 }
-function costText(range){return range[0]===range[1]?money(range[0]):`${money(range[0])}–${money(range[1])}`}
+function costText(range){return money(Math.round(((range[0]+range[1])/2)*100)/100)}
 
 function openDetail(id){
  const r=recipes.find(x=>x.id===id);if(!r)return;
@@ -309,10 +337,10 @@ function openDetail(id){
  const costPanel=cost.valid?`<section class="cost-panel"><h3>Costo del piatto</h3><div class="cost-total">${costText([cost.low,cost.high])}</div><div class="cost-meta">${costText([cost.low/(+r.servings||1),cost.high/(+r.servings||1)])} a porzione · ${cost.valid} ingredienti calcolati${cost.excluded?` · ${cost.excluded} esclusi perché manca prezzo al kg o quantità in g/kg`:''}</div></section>`:`<section class="cost-panel"><h3>Costo del piatto</h3><div class="cost-meta">Inserisci prezzi al kg e quantità in grammi o kg per calcolare il costo.</div></section>`;
  const steps=(r.steps||[]).map((s,i)=>`<div class="step"><div class="step-row"><div class="step-copy"><p>${esc(s.text||s)}</p></div>${s.photo?`<div class="step-photo-wrap"><img src="${esc(s.photo)}" alt="Foto passaggio" title="Clicca per ingrandire" onclick="showPhoto(this.src)"></div>`:`<div class="step-photo-wrap"></div>`}</div></div>`).join('')
  const video=youtubeEmbed(r.youtube);
- document.querySelector('#detailContent').innerHTML=`<div class="detail-hero">${r.cover?`<img src="${esc(r.cover)}" alt="${esc(r.title)}">`:''}${r.traditional?'<span class="tradition-ribbon">Tradizione!</span>':''}<div class="hero-shade"></div><button class="close" onclick="closeDetail()">×</button><div class="hero-content"><div class="hero-kicker">Ricetta ${recipeNumber(r)} · ${dateFmt(r.date)} · ${esc(r.category||'Altro')}</div><h2>${esc(r.title)}</h2><p>${esc(methodText(r))} · ${esc(r.difficulty||'')}</p></div></div>
- <div class="detail-inner"><div class="detail-actions"><button class="btn small" onclick="toggleFav(${r.id});openDetail(${r.id})">${r.favorite?'★ Nei preferiti':'☆ Aggiungi ai preferiti'}</button><button class="btn small" onclick="editRecipe(${r.id})">✎ Modifica</button><button class="btn small" onclick="deleteRecipe(${r.id})">Elimina</button></div>
+ document.querySelector('#detailContent').innerHTML=`<div class="detail-hero">${r.cover?`<img src="${esc(r.cover)}" alt="${esc(r.title)}">`:''}${r.traditional?'<span class="tradition-ribbon">Tradizione</span>':''}<div class="hero-shade"></div><button class="close" onclick="closeDetail()">×</button><div class="hero-content"><div class="hero-kicker">Ricetta ${recipeNumber(r)} · ${dateFmt(r.date)} · ${esc(r.category||'Altro')}</div><h2>${esc(r.title)}</h2><p>${esc(methodText(r))} · ${esc(r.difficulty||'')}</p></div></div>
+ <div class="detail-inner"><div class="detail-actions"><button class="btn small" onclick="toggleFav(${r.id});openDetail(${r.id})">${r.favorite?'★ Nei preferiti':'☆ Aggiungi ai preferiti'}</button><button class="btn small" onclick="editRecipe(${r.id})">✎ Modifica</button><button class="btn small" onclick="deleteRecipe(${r.id})">Elimina</button><button class="btn small" onclick="markPrepared(${r.id})">＋ Preparata oggi (${+r.prepCount||0})</button></div>
  <div class="quickfacts"><div class="fact"><b>${r.prep||0}'</b><span>Preparazione</span></div><div class="fact"><b>${r.cook||0}'</b><span>Cottura</span></div><div class="fact"><b>${totalTime(r)}'</b><span>Tempo totale</span></div><div class="fact"><b>${esc(r.difficulty||'—')}</b><span>Difficoltà</span></div><div class="fact"><b>${stars(+r.rating||0)}</b><span>Il mio voto</span></div></div>
- ${costPanel}<div class="detail-columns"><section><h3>Ingredienti</h3><div class="servings">Porzioni <input id="servingInput" type="number" min="1" value="${r.servings||2}" onchange="scaleIngredients(${r.id},this.value)"> <span>· quantità riferite alle porzioni indicate</span></div><ul class="ingredients" id="ingredientList">${ingr||'<li>Ingredienti da inserire</li>'}</ul></section><section><h3>Preparazione</h3><div class="steps">${steps||'<p>Procedimento da inserire.</p>'}</div></section></div>
+ ${costPanel}<div class="quickfacts" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:12px">${r.accompaniment?`<div class="fact"><b>Accompagnare con</b><span>${esc(r.accompaniment)}</span></div>`:''}${r.seasonal?`<div class="fact"><b>Stagionale</b><span>${esc(r.seasonalPeriod||'Periodo non indicato')}</span></div>`:''}${r.valueRating?`<div class="fact"><b>Qualità / prezzo</b><span>${({'1':'Ingiustificabile','2':'Corretto','3':'Assolutamente sì'})[r.valueRating]||esc(r.valueRating)}</span></div>`:''}<div class="fact"><b>${+r.prepCount||0}</b><span>Preparazioni effettuate</span></div></div><div class="detail-columns"><section><h3>Ingredienti</h3><div class="servings">Porzioni <input id="servingInput" type="number" min="1" value="${r.servings||2}" onchange="scaleIngredients(${r.id},this.value)"> <span>· quantità riferite alle porzioni indicate</span></div><ul class="ingredients" id="ingredientList">${ingr||'<li>Ingredienti da inserire</li>'}</ul></section><section><h3>Preparazione</h3><div class="steps">${steps||'<p>Procedimento da inserire.</p>'}</div></section></div>
  ${r.finalPhoto?`<section class="subsection"><h3>Il risultato finale</h3><div class="managed-photo"><img class="final-photo" src="${esc(r.finalPhoto)}" alt="Risultato finale" onclick="showPhoto(this.src)" style="cursor:zoom-in"></div></section>`:''}
  ${r.gallery?.length?`<section class="subsection"><h3>Galleria</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${r.gallery.map((p,i)=>`<div class="gallery-item"><div class="managed-photo"><img class="final-photo" src="${esc(p)}" alt="Foto galleria" onclick="showPhoto(this.src)" style="cursor:zoom-in"></div></div>`).join('')}</div></section>`:''}
  ${video?`<section class="subsection"><h3>Video della ricetta</h3><div class="video-wrap"><iframe src="${video}" title="Video YouTube" allowfullscreen loading="lazy"></iframe></div></section>`:r.youtube?`<section class="subsection"><h3>Video della ricetta</h3><a class="video-link" href="${esc(r.youtube)}" target="_blank" rel="noopener">Apri il video su YouTube ↗</a></section>`:''}
@@ -350,7 +378,7 @@ function scaleIngredients(id,servings){const r=recipes.find(x=>x.id===id);const 
 function closeDetail(){document.querySelector('#detailOverlay').classList.remove('open');document.body.style.overflow=''}
 function showForm(){document.querySelector('#formOverlay').classList.add('open');document.body.style.overflow='hidden'}
 function closeForm(){document.querySelector('#formOverlay').classList.remove('open');document.body.style.overflow='';editingId=null;document.querySelector('#recipeForm').reset();stepDraft=[];renderStepEditor()}
-function editRecipe(id){if(!isAdmin()){alert('Accedi come amministratore per modificare le ricette.');return}const r=recipes.find(x=>x.id===id);if(!r)return;editingId=id;closeDetail();const f=document.querySelector('#recipeForm');document.querySelector('#formTitle').textContent='Modifica ricetta';for(const k of ['title','date','category','difficulty','servings','prep','cook','rating','cover','finalPhoto','youtube','notes'])f.elements[k].value=r[k]??'';f.elements.traditional.checked=!!r.traditional;f.elements.coverFile.value='';f.elements.finalPhotoFile.value='';f.elements.galleryFiles.value='';f.elements.ingredients.value=(r.ingredients||[]).map(i=>`${i.name} | ${i.qty}${i.priceKg!=null?' | '+String(i.priceKg).replace('.',','):''}`).join('\n');renderMethodOptions(methodList(r));stepDraft=(r.steps||[]).map(s=>typeof s==='string'?{text:s,photo:''}:{text:s.text||'',photo:s.photo||''});renderStepEditor();showForm()}
+function editRecipe(id){if(!isAdmin()){alert('Accedi come amministratore per modificare le ricette.');return}const r=recipes.find(x=>x.id===id);if(!r)return;editingId=id;closeDetail();const f=document.querySelector('#recipeForm');document.querySelector('#formTitle').textContent='Modifica ricetta';for(const k of ['title','date','category','difficulty','servings','prep','cook','rating','cover','finalPhoto','youtube','notes','seasonalPeriod','accompaniment','valueRating','prepCount'])f.elements[k].value=r[k]??(k==='prepCount'?0:'');f.elements.traditional.checked=!!r.traditional;f.elements.seasonal.checked=!!r.seasonal;f.elements.coverFile.value='';f.elements.finalPhotoFile.value='';f.elements.galleryFiles.value='';f.elements.ingredients.value=(r.ingredients||[]).map(i=>`${i.name} | ${i.qty}${i.priceKg!=null?' | '+String(i.priceKg).replace('.',','):''}`).join('\n');renderMethodOptions(methodList(r));stepDraft=(r.steps||[]).map(s=>typeof s==='string'?{text:s,photo:''}:{text:s.text||'',photo:s.photo||''});renderStepEditor();showForm()}
 async function deleteRecipe(id){if(!isAdmin()){alert('Accedi come amministratore.');return}if(!confirm('Eliminare questa ricetta?'))return;const r=recipes.find(x=>x.id===id);if(!r){alert('Ricetta non trovata nell’elenco.');return}try{let cloudId=r._uuid||null;if(!cloudId&&Number(r.id)){const {data,error}=await supabaseClient.from('recipes').select('id').eq('legacy_id',Number(r.id)).maybeSingle();if(error)throw error;cloudId=data?.id||null}if(!cloudId){alert('Non trovo la corrispondenza di questa ricetta nell’archivio cloud. Nessun dato è stato cancellato.');return}const {error}=await supabaseClient.from('recipes').delete().eq('id',cloudId);if(error)throw error;recipes=recipes.filter(x=>x.id!==id);closeDetail();render();setCloudStatus(`Archivio condiviso · ${recipes.length} ricette`);toast('Ricetta eliminata')}catch(err){alert('Eliminazione non riuscita su Supabase: '+err.message)}}
 function toast(msg){const t=document.querySelector('#toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
 async function imageToDataURL(file){
@@ -376,7 +404,7 @@ document.querySelector('#recipeForm').addEventListener('submit',async e=>{e.prev
   const coverUpload=await imageToDataURL(f.elements.coverFile.files[0]);
   const finalUpload=await imageToDataURL(f.elements.finalPhotoFile.files[0]);
   const galleryUploads=await Promise.all([...f.elements.galleryFiles.files].map(imageToDataURL));
-  const obj={title:d.get('title').trim(),date:d.get('date'),category:d.get('category'),methods,method:methods.join(' + '),difficulty:d.get('difficulty'),servings:+d.get('servings')||2,prep:+d.get('prep')||0,cook:+d.get('cook')||0,rating:+d.get('rating')||0,traditional:d.get('traditional')==='yes',cover:coverUpload||d.get('cover').trim()||(old?.cover||''),finalPhoto:finalUpload||d.get('finalPhoto').trim()||(old?.finalPhoto||''),gallery:galleryUploads.length?([...((old?.gallery)||[]),...galleryUploads]):(old?.gallery||[]),youtube:d.get('youtube').trim(),notes:d.get('notes').trim(),ingredients,steps};
+  const obj={title:d.get('title').trim(),date:d.get('date'),category:d.get('category'),methods,method:methods.join(' + '),difficulty:d.get('difficulty'),servings:+d.get('servings')||2,prep:+d.get('prep')||0,cook:+d.get('cook')||0,rating:+d.get('rating')||0,traditional:d.get('traditional')==='yes',seasonal:d.get('seasonal')==='yes',seasonalPeriod:String(d.get('seasonalPeriod')||'').trim(),accompaniment:String(d.get('accompaniment')||'').trim(),valueRating:String(d.get('valueRating')||''),prepCount:Math.max(0,+d.get('prepCount')||0),cover:coverUpload||d.get('cover').trim()||(old?.cover||''),finalPhoto:finalUpload||d.get('finalPhoto').trim()||(old?.finalPhoto||''),gallery:galleryUploads.length?([...((old?.gallery)||[]),...galleryUploads]):(old?.gallery||[]),youtube:d.get('youtube').trim(),notes:d.get('notes').trim(),ingredients,steps};
   if(editingId){Object.assign(old,obj)}else{obj.id=Math.max(0,...recipes.map(r=>+r.id||0))+1;obj.favorite=false;recipes.push(obj)}
   const saved=await persist(editingId ? old : obj);if(!saved)throw new Error('Salvataggio non confermato su Supabase. La ricetta resta aperta: puoi riprovare.');closeForm();render();toast(editingId?'Ricetta aggiornata':'Ricetta salvata');editingId=null;
  }catch(err){alert('Non è stato possibile salvare la ricetta: '+err.message)}
@@ -384,12 +412,44 @@ document.querySelector('#recipeForm').addEventListener('submit',async e=>{e.prev
 document.querySelector('#addBtn').onclick=()=>{editingId=null;document.querySelector('#formTitle').textContent='Nuova ricetta';const f=document.querySelector('#recipeForm');f.reset();f.elements.date.value=new Date().toISOString().slice(0,10);stepDraft=[{text:'',photo:''}];renderStepEditor();renderMethodOptions(['Padella']);showForm()};
 document.querySelector('#closeForm').onclick=document.querySelector('#cancelForm').onclick=closeForm;
 document.querySelector('#detailOverlay').addEventListener('click',e=>{if(e.target.id==='detailOverlay')closeDetail()});
-document.querySelectorAll('#search,#category,#method,#month,#sort,#onlyFav').forEach(el=>el.addEventListener('input',render));
-document.querySelector('#resetFilters').onclick=()=>{['search','category','method','month','onlyFav'].forEach(id=>document.querySelector('#'+id).value='');document.querySelector('#sort').value='new';render()};
-document.querySelector('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'In cucina, per forza e per diletto',version:'RCT261229.12',recipes},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='RCT261229.12_backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.querySelectorAll('#ingredientFilter,#categoryFilter,#method,#favoriteFilter,#traditionalFilter').forEach(el=>el.addEventListener(el.type==='checkbox'?'change':'input',render));
+document.querySelector('#resetFilters').onclick=()=>{document.querySelector('#ingredientFilter').value='';document.querySelector('#categoryFilter').value='';document.querySelector('#method').value='';document.querySelector('#favoriteFilter').checked=false;document.querySelector('#traditionalFilter').checked=false;render()};
+document.querySelector('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'In cucina, per forza e per diletto',version:'RCT270101.11',recipes},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='RCT270101.11_backup.json';a.click();URL.revokeObjectURL(a.href)};
 document.querySelector('#importBtn').onclick=()=>document.querySelector('#importFile').click();
-document.querySelector('#importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(!storageReady||!isAdmin())throw Error('Accedi come amministratore per importare.');const data=JSON.parse(await file.text());const incoming=Array.isArray(data)?data:data.recipes;if(!Array.isArray(incoming))throw Error('Formato non valido');if(confirm(`Importare ${incoming.length} ricette? Le ricette cloud esistenti non verranno cancellate.`)){for(const rec of incoming){const found=recipes.find(x=>x._uuid&&String(x.title).toLowerCase()===String(rec.title).toLowerCase());if(found)rec._uuid=found._uuid;await saveCloudRecipe(rec)}recipes=await fetchCloudRecipes();render();toast('Backup importato nel cloud')}}catch(err){alert('Impossibile importare il file JSON: '+err.message)}e.target.value=''};
-const months=new Set(recipes.map(r=>r.date?.slice(0,7)).filter(Boolean));const msel=document.querySelector('#month');[...months].sort().reverse().forEach(m=>{const [y,mo]=m.split('-');const o=document.createElement('option');o.value=m;o.textContent=new Date(+y,+mo-1,1).toLocaleDateString('it-IT',{month:'long',year:'numeric'});msel.append(o)});
-initStorage().then(()=>{const ms=new Set(recipes.map(r=>r.date?.slice(0,7)).filter(Boolean));[...ms].sort().reverse().forEach(m=>{if([...msel.options].some(o=>o.value===m))return;const [y,mo]=m.split('-');const o=document.createElement('option');o.value=m;o.textContent=new Date(+y,+mo-1,1).toLocaleDateString('it-IT',{month:'long',year:'numeric'});msel.append(o)});render();}).catch(err=>{storageReady=false;console.error('Inizializzazione archivio condiviso fallita:',err);recipes=[];render();const reason=err?.message||String(err);setCloudStatus('Errore archivio condiviso: '+reason);});
+document.querySelector('#importFile').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  if(!storageReady)throw Error('Archivio non ancora pronto. Attendi che la connessione a Supabase sia completata e riprova.');
+  if(!isAdmin()){await adminLogin();if(!isAdmin())throw Error('Importazione annullata: è necessario accedere come amministratore.');}
+  const raw=JSON.parse(await file.text());
+  const incoming=Array.isArray(raw)?raw:(Array.isArray(raw.recipes)?raw.recipes:(Array.isArray(raw.data?.recipes)?raw.data.recipes:null));
+  if(!incoming)throw Error('Backup non riconosciuto: non trovo un elenco “recipes” nel file JSON.');
+  if(!incoming.length){toast('Il backup non contiene ricette.');return;}
+  if(!confirm(`Trovate ${incoming.length} ricette nel backup. Vuoi importarle nell’archivio condiviso? Le ricette già presenti verranno aggiornate, non duplicate.`))return;
+  const existing=await fetchCloudRecipes();
+  let imported=0;
+  for(const source of incoming){
+   if(!source||typeof source!=='object'||!String(source.title||'').trim())continue;
+   const rec={...source};
+   // Associa prima l'UUID già noto, poi la corrispondenza per ID legacy e infine titolo+data.
+   let found=existing.find(x=>rec._uuid&&x._uuid===rec._uuid);
+   if(!found&&rec.id!=null)found=existing.find(x=>String(x.id)===String(rec.id));
+   if(!found)found=existing.find(x=>String(x.title||'').trim().toLowerCase()===String(rec.title).trim().toLowerCase()&&String(x.date||'')===String(rec.date||''));
+   if(found){rec._uuid=found._uuid;rec.id=found.id;}
+   else if(!Number(rec.id)||existing.some(x=>String(x.id)===String(rec.id)))rec.id=Math.max(0,...existing.map(x=>+x.id||0),...incoming.map(x=>+x.id||0))+1;
+   rec.ingredients=Array.isArray(rec.ingredients)?rec.ingredients.map(x=>typeof x==='string'?{name:x,qty:'q.b.'}:x):[];
+   rec.steps=Array.isArray(rec.steps)?rec.steps:[];
+   rec.gallery=Array.isArray(rec.gallery)?rec.gallery:[];
+   rec.prepCount=Math.max(0,+rec.prepCount||0);
+   await saveCloudRecipe(rec);
+   if(found){Object.assign(found,rec)}else existing.push(rec);
+   imported++;
+  }
+  recipes=await fetchCloudRecipes();
+  render();setCloudStatus(`Archivio condiviso · ${recipes.length} ricette`);toast(`Importazione completata: ${imported} ricette`);
+ }catch(err){console.error('Import backup:',err);alert('Importazione backup non riuscita: '+(err?.message||String(err)));}
+ finally{e.target.value='';}
+};
+initStorage().then(()=>{render();}).catch(err=>{storageReady=false;console.error('Inizializzazione archivio condiviso fallita:',err);recipes=[];render();const reason=err?.message||String(err);setCloudStatus('Errore archivio condiviso: '+reason);});
 </script>
 </body></html>
